@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f5fb">
+  <meta name="description" content="Calcly is a clean, responsive calculator built with vanilla JavaScript.">
+  <title>Calcly — Simple, clear calculations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Calcly home">
+        <span class="brand-mark">c</span>
+        <span>calcly</span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Your everyday calculator</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">LESS FUSS, MORE FOCUS</p>
+      <h1>Numbers made <span>simple.</span></h1>
+      <p>A little clarity goes a long way. Let's work it out.</p>
+    </section>
+
+    <section class="calculator-layout" aria-label="Calculator">
+      <div class="calculator-card">
+        <div class="display">
+          <div class="display-top">
+            <span class="display-label">CALCULATION</span>
+            <span class="keyboard-hint">KEYBOARD ENABLED</span>
+          </div>
+          <div class="expression" id="expression" aria-label="Current expression">&nbsp;</div>
+          <output class="result" id="result" aria-live="polite">0</output>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button class="key utility" data-action="clear" type="button">AC</button>
+          <button class="key utility" data-action="delete" type="button" aria-label="Delete last character">⌫</button>
+          <button class="key utility" data-action="percent" type="button">%</button>
+          <button class="key operator" data-value="÷" type="button">÷</button>
+
+          <button class="key" data-value="7" type="button">7</button>
+          <button class="key" data-value="8" type="button">8</button>
+          <button class="key" data-value="9" type="button">9</button>
+          <button class="key operator" data-value="×" type="button">×</button>
+
+          <button class="key" data-value="4" type="button">4</button>
+          <button class="key" data-value="5" type="button">5</button>
+          <button class="key" data-value="6" type="button">6</button>
+          <button class="key operator" data-value="−" type="button">−</button>
+
+          <button class="key" data-value="1" type="button">1</button>
+          <button class="key" data-value="2" type="button">2</button>
+          <button class="key" data-value="3" type="button">3</button>
+          <button class="key operator" data-value="+" type="button">+</button>
+
+          <button class="key utility" data-action="sign" type="button">+/−</button>
+          <button class="key" data-value="0" type="button">0</button>
+          <button class="key" data-value="." type="button">.</button>
+          <button class="key equals" data-action="equals" type="button">=</button>
+        </div>
+        <p class="calculator-footnote">Tip: Use your keyboard for faster calculations.</p>
+      </div>
+
+      <aside class="history-card">
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">YOUR RECENT WORK</p>
+            <h2>History</h2>
+          </div>
+          <button class="clear-history" id="clear-history" type="button">Clear</button>
+        </div>
+        <div class="history-list" id="history-list" aria-live="polite"></div>
+        <div class="history-empty" id="history-empty">
+          <div class="history-empty-icon">↗</div>
+          <h3>No calculations yet</h3>
+          <p>Your recent calculations will appear here.</p>
+        </div>
+        <div class="history-note"><span>◷</span> History lasts for this session.</div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <span>Make every number count.</span>
+      <span>Built with vanilla JavaScript</span>
+    </footer>
+  </main>
+</body>
+</html>

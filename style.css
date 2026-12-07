@@ -1,0 +1,83 @@
+:root {
+  --ink: #25283a;
+  --muted: #9295a7;
+  --purple: #7565e8;
+  --purple-dark: #6252d5;
+  --purple-soft: #f0eeff;
+  --line: #eeedf4;
+  --surface: #fff;
+  --background: #f4f5fb;
+  font-family: "DM Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 30px 20px;
+  color: var(--ink);
+  background: radial-gradient(circle at 14% 12%, #e9e7ff 0, transparent 25rem), var(--background);
+}
+button { font: inherit; cursor: pointer; }
+.page-shell { width: min(100%, 900px); margin: 0 auto; }
+.topbar { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 21px "Manrope", sans-serif; letter-spacing: -1px; }
+.brand-mark { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 11px; color: white; background: var(--purple); font: 800 21px "Manrope", sans-serif; box-shadow: 0 5px 12px #7565e83d; }
+.topbar-note { display: flex; align-items: center; gap: 8px; color: #9699a9; font-size: 11px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #5db68a; }
+.intro { padding: 54px 0 27px; text-align: center; }
+.eyebrow { margin: 0 0 9px; color: var(--purple); font-size: 9px; font-weight: 700; letter-spacing: 1.8px; }
+.intro h1 { margin: 0; font: 800 clamp(32px, 5vw, 45px)/1.15 "Manrope", sans-serif; letter-spacing: -2px; }
+.intro h1 span { color: var(--purple); }
+.intro > p:last-child { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+.calculator-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(245px, .75fr); align-items: stretch; gap: 17px; max-width: 760px; margin: 0 auto; }
+.calculator-card, .history-card { border: 1px solid #eaeaf2; border-radius: 20px; background: var(--surface); box-shadow: 0 16px 45px #33345d0b; }
+.calculator-card { padding: 20px; }
+.display { display: flex; flex-direction: column; justify-content: flex-end; min-height: 145px; padding: 18px 19px; overflow: hidden; border-radius: 14px; color: white; background: linear-gradient(135deg, #292b45, #393654); }
+.display-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.display-label { color: #b8b5d2; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+.keyboard-hint { padding: 5px 7px; border: 1px solid #ffffff22; border-radius: 20px; color: #bcb9d5; font-size: 7px; letter-spacing: .7px; }
+.expression { min-height: 24px; margin-top: 15px; overflow: hidden; color: #aaa7c5; font-size: 13px; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.result { display: block; overflow: hidden; margin-top: 2px; color: #fff; font: 700 clamp(32px, 6vw, 43px)/1.2 "Manrope", sans-serif; letter-spacing: -1.5px; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 17px; }
+.key { min-width: 0; height: 58px; border: 1px solid #f0eff5; border-radius: 12px; color: #34364a; background: #fafafe; font: 600 17px "DM Sans", sans-serif; transition: transform .12s, background .15s, box-shadow .15s; }
+.key:hover { transform: translateY(-1px); border-color: #e4e0ff; background: #f5f3ff; }
+.key:active { transform: scale(.96); }
+.key.utility { color: #77718d; background: #f3f1fa; font-size: 14px; }
+.key.operator { border-color: #e9e5ff; color: var(--purple); background: #f2f0ff; font-size: 20px; }
+.key.operator:hover { background: #e9e5ff; }
+.key.equals { border-color: var(--purple); color: white; background: var(--purple); font-size: 22px; box-shadow: 0 6px 14px #7565e83b; }
+.key.equals:hover { background: var(--purple-dark); }
+.calculator-footnote { margin: 15px 0 0; color: #a3a5b2; font-size: 9px; text-align: center; }
+.history-card { display: flex; flex-direction: column; min-height: 100%; padding: 21px 19px 16px; }
+.history-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.history-heading .eyebrow { margin-bottom: 5px; font-size: 8px; }
+.history-heading h2 { margin: 0; font: 700 18px "Manrope", sans-serif; }
+.clear-history { padding: 6px 0 6px 8px; border: 0; color: #a0a1b0; background: transparent; font-size: 10px; }
+.clear-history:hover { color: #d05e6b; }
+.history-list { display: grid; align-content: start; gap: 0; margin-top: 13px; }
+.history-item { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 13px 0; border-bottom: 1px solid #f0eff4; }
+.history-item:last-child { border-bottom: 0; }
+.history-expression { overflow: hidden; color: #9295a5; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.history-result { margin-top: 4px; color: #34364a; font-size: 13px; font-weight: 700; }
+.history-use { flex: 0 0 auto; padding: 6px 8px; border: 0; border-radius: 7px; color: var(--purple); background: var(--purple-soft); font-size: 9px; font-weight: 600; }
+.history-use:hover { color: white; background: var(--purple); }
+.history-empty { padding: 44px 8px; text-align: center; }
+.history-empty-icon { display: grid; place-items: center; width: 39px; height: 39px; margin: 0 auto 11px; border-radius: 13px; color: var(--purple); background: var(--purple-soft); font-size: 19px; }
+.history-empty h3 { margin: 0; font: 700 12px "Manrope", sans-serif; }
+.history-empty p { margin: 6px 0 0; color: #a0a2b0; font-size: 10px; line-height: 1.5; }
+.history-note { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; border-top: 1px solid #f0eff4; color: #a1a3b0; font-size: 9px; }
+.history-note span { color: var(--purple); font-size: 13px; }
+.footer { display: flex; justify-content: space-between; gap: 12px; max-width: 760px; margin: 0 auto; padding: 20px 3px 0; color: #a1a3b0; font-size: 10px; }
+button:focus-visible { outline: 3px solid #bcb4ff; outline-offset: 2px; }
+@media (max-width: 650px) {
+  body { padding: 22px 14px; }
+  .intro { padding: 43px 0 23px; }
+  .calculator-layout { grid-template-columns: 1fr; max-width: 430px; }
+  .history-card { min-height: 180px; }
+  .history-empty { padding: 25px 8px; }
+}
+@media (max-width: 370px) {
+  .calculator-card { padding: 13px; }
+  .keypad { gap: 7px; }
+  .key { height: 53px; }
+  .topbar-note { font-size: 9px; }
+  .footer { flex-direction: column; gap: 5px; }
+}
